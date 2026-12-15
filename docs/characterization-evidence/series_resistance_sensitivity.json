@@ -1,0 +1,38 @@
+{
+  "description": "Hypothetical diffusion-square sensitivity; not extracted layout.",
+  "cases": [
+    {
+      "candidate": "detail_p_w90_l0.5_eff12",
+      "nrd_nrs": 1,
+      "en_V_rtHz": 3.4366964857192773e-09,
+      "baseline_en_V_rtHz": 3.4349591068591864e-09,
+      "change_percent": 0.050579317134280544,
+      "warnings": []
+    },
+    {
+      "candidate": "detail_p_w90_l0.5_eff12",
+      "nrd_nrs": 10,
+      "en_V_rtHz": 3.454576365722798e-09,
+      "baseline_en_V_rtHz": 3.4349591068591864e-09,
+      "change_percent": 0.5711060380438893,
+      "warnings": []
+    },
+    {
+      "candidate": "detail_n_w90_l1.0_eff12",
+      "nrd_nrs": 1,
+      "en_V_rtHz": 4.410249083555251e-09,
+      "baseline_en_V_rtHz": 4.408237036401338e-09,
+      "change_percent": 0.045642898448949865,
+      "warnings": []
+    },
+    {
+      "candidate": "detail_n_w90_l1.0_eff12",
+      "nrd_nrs": 10,
+      "en_V_rtHz": 4.434104824934142e-09,
+      "baseline_en_V_rtHz": 4.408237036401338e-09,
+      "change_percent": 0.5868057529393012,
+      "warnings": []
+    }
+  ],
+  "all_changes_below_5_percent": true
+}

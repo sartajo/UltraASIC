@@ -1,0 +1,18 @@
+Behavioral gain and explicit RC state smoke test (not an LNA)
+Vin in 0 dc 0 ac 1 sin(0 1m 3.5meg)
+Bamp drive 0 v=10*v(in)
+Rpole drive out 1k
+Cpole out 0 15.9154943092p
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+ac lin 1 3.5meg 3.5meg
+let gain=mag(v(out))
+let phase=180/PI*cph(v(out))
+wrdata behavior_ac.dat gain phase
+tran 1n 3u 0 1n
+wrdata behavior_tran.dat v(in) v(out)
+quit
+.endc
+.end

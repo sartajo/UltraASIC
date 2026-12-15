@@ -1,0 +1,15 @@
+# Project-local setup; does not require or pretend to be a full open_pdks install.
+set afe_root [file dirname [file dirname [file normalize [info script]]]]
+set XSCHEM_LIBRARY_PATH "${XSCHEM_SHAREDIR}/xschem_library:${afe_root}/vendor/xschem_sky130:${afe_root}/schematics"
+set netlist_dir "${afe_root}/results/xschem"
+file mkdir $netlist_dir
+set netlist_type spice
+set XSCHEM_START_WINDOW {}
+set zoom_full_center 1
+set toolbar_visible 1
+# Match the explicitly selected compatibility mode used in characterization.
+set env(SPICE_USERINIT_DIR) $netlist_dir
+set afe_init [open "$netlist_dir/.spiceinit" w]
+puts $afe_init {set ngbehavior=hsa}
+close $afe_init
+unset afe_init

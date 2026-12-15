@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.cir text eol=lf
+*.sch text eol=lf
+xschemrc text eol=lf
+*.png binary

@@ -1,0 +1,28 @@
+SKY130 NMOS device characterization smoke test, NOT an LNA
+* Runner replaces the model token with an absolute path.
+.include "@MODEL_ROOT@/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice"
+.include "@MODEL_ROOT@/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.corner.spice"
+.options scale=1u
+.temp 27
+Vd d 0 0.9
+Vg g 0 0.7 ac 1 sin(0.7 1m 3.5meg)
+Xdev d g 0 0 sky130_fd_pr__nfet_01v8 w=10 l=0.5
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+op
+let id=-i(vd)
+wrdata device_op.dat id
+dc Vg 0 1.8 0.01
+let id=-i(vd)
+wrdata device_dc.dat id
+ac lin 1 3.5meg 3.5meg
+let gm_ac=mag(i(vd))
+wrdata device_ac.dat gm_ac
+tran 1n 3u 0 1n
+let id=-i(vd)
+wrdata device_tran.dat v(g) id
+quit
+.endc
+.end
